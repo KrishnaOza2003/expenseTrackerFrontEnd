@@ -1,27 +1,27 @@
 <div class=" flex items-center justify-between bg-gray-100 rounded-2xl p-3 mx-3 my-3">
     <span><!-- for id -->
 
-        1
+        {{item()?.id}}
     </span>
 
 
     <span><!-- for name -->
-        name
+        {{item()?.title}}
     </span>
 
     <span><!-- for category -->
 
-        category
+        {{item()?.category}}
     </span>
 
 
     <span> <!-- for price -->
-        $ 100
+        $ {{item()?.amount}}
     </span>
 
     <span><!-- for name -->
 
-        11/12/2003
+        {{item()?.date}}
     </span>
 
     <div class=" flex justify-between items-center gap-2"> <!-- for edit and delete -->

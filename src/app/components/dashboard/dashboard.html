@@ -26,4 +26,7 @@
     </div>
 </div>
 <hr>
-<app-expense-item-bar></app-expense-item-bar>
+
+@for (item of expenseService.expenseItems; track item.id) {
+    <app-expense-item-bar [item]="item"></app-expense-item-bar>
+}
