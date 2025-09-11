@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
+import { MatIcon } from '@angular/material/icon';
 
 @Component({
   selector: 'app-expense-item-bar',
-  imports: [],
+  imports: [MatIcon],
   templateUrl: './expense-item-bar.html',
   styles: ``
 })
