@@ -1,11 +1,11 @@
-<header class=" flex items-center justify-between text-white bg-[#333] px-4 py-4 text-5xl cursor-pointer ">
+<header class="flex items-center justify-between text-white bg-[#333] px-4 py-4 text-5xl cursor-pointer">
     <nav>
         Expense Tracker App
     </nav>
 
-    <button
-        class=" flex items-center justify-between gap-2 bg-green-600 text-white rounded-2xl  px-2.5 py-1.5 text-2xl hover:text-green-600 hover:bg-white cursor-pointer ">
-        <mat-icon class=" font-bold ">add</mat-icon>
-        <span (click)="openDialog()">Add Expense</span>
+    <button (click)="onAddClick()"
+        class="flex items-center justify-between gap-2 bg-green-600 text-white rounded-2xl px-2.5 py-1.5 text-2xl hover:text-green-600 hover:bg-white cursor-pointer">
+        <mat-icon class="font-bold">add</mat-icon>
+        <span>Add Expense</span>
     </button>
 </header>

@@ -1,23 +1,32 @@
-<h2 mat-dialog-title>{{ data?.title || 'Add Expense' }}</h2>
+<h2 mat-dialog-title>
+    {{ data.isEdit ? 'Edit Expense' : 'Add Expense' }}
+</h2>
 
-<div mat-dialog-content>
-    <mat-form-field class="w-100">
+<div mat-dialog-content class="flex flex-col gap-4">
+    <mat-form-field appearance="fill">
         <mat-label>Title</mat-label>
-        <input matInput [(ngModel)]="data.title">
+        <input matInput [(ngModel)]="data.expense.title" placeholder="Enter title" />
     </mat-form-field>
 
-    <mat-form-field class="w-100">
+    <mat-form-field appearance="fill">
         <mat-label>Category</mat-label>
-        <input matInput [(ngModel)]="data.category">
+        <input matInput [(ngModel)]="data.expense.category" placeholder="Enter category" />
     </mat-form-field>
 
-    <mat-form-field class="w-100">
+    <mat-form-field appearance="fill">
         <mat-label>Amount</mat-label>
-        <input matInput type="number" [(ngModel)]="data.amount">
+        <input matInput type="number" [(ngModel)]="data.expense.amount" placeholder="Enter amount" />
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+        <mat-label>Date</mat-label>
+        <input matInput type="date" [(ngModel)]="data.expense.date" />
     </mat-form-field>
 </div>
 
-<div mat-dialog-actions>
+<div mat-dialog-actions align="end">
     <button mat-button (click)="onCancel()">Cancel</button>
-    <button mat-raised-button color="primary" [mat-dialog-close]="data">Save</button>
+    <button mat-raised-button color="primary" [mat-dialog-close]="data.expense">
+        {{ data.isEdit ? 'Update' : 'Save' }}
+    </button>
 </div>

@@ -27,12 +27,14 @@
     <div class=" flex justify-between items-center gap-2"> <!-- for edit and delete -->
         <i class="fa-solid fa-pencil"></i>
         <button
+            (click)="edit.emit(item()!)"
             class=" gap-2 font-bold cursor-pointer text-xl flex justify-between items-center bg-amber-300 text-white px-2 py-1 hover:bg-white hover:text-amber-300 hover:border-2 hover:border-amber-300 hover:rounded-2xl rounded-2xl ">
             <mat-icon>edit</mat-icon>
             <span>Edit</span>
         </button>
 
         <button
+            (click)="delete.emit(item()?.id!)"
             class=" gap-2 font-bold cursor-pointer text-xl flex justify-between items-center bg-red-500 text-white px-2 py-1 hover:bg-white hover:text-red-500 hover:border-2 hover:border-red-500 hover:rounded-2xl rounded-2xl ">
             <mat-icon>delete</mat-icon>
             <span>Delete</span>

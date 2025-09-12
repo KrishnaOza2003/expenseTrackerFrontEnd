@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Output } from '@angular/core';
 import { MatIcon } from '@angular/material/icon'
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
@@ -23,17 +23,10 @@ import { ExpenseDialog } from '../expense-dialog/expense-dialog';
 export class Header {
   constructor(private dialog: MatDialog) { }
 
-  openDialog() {
-    const dialogRef = this.dialog.open(ExpenseDialog, {
-      width: '400px',
-      data: { title: '', category: '', amount: 0 }  // initial data
-    });
+  @Output() addClick = new EventEmitter<void>();
 
-    dialogRef.afterClosed().subscribe(result => {
-      if (result) {
-        console.log('Dialog result:', result);
-        // Here you can call API to save expense
-      }
-    });
+  onAddClick() {
+    this.addClick.emit();
   }
+
 }

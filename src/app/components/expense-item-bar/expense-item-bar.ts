@@ -1,4 +1,4 @@
-import { Component, input, signal } from '@angular/core';
+import { Component, input, output, signal } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { ExpenseItem } from '../../model/expense.type';
 
@@ -11,4 +11,8 @@ import { ExpenseItem } from '../../model/expense.type';
 export class ExpenseItemBar {
   
   item = input<ExpenseItem>();
+
+  edit = output<ExpenseItem>();
+  delete = output<string>();
+  
 }

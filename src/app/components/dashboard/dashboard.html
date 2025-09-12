@@ -1,3 +1,4 @@
+<app-header (addClick)="onAddExpense()"></app-header>
 <div class=" flex items-center bg-gray-100 rounded-2xl p-3 mx-3 my-7 ">
     <span class=""><!-- for id -->
 
@@ -28,5 +29,7 @@
 <hr>
 
 @for (item of expenseItems(); track item.id) {
-    <app-expense-item-bar [item]="item"></app-expense-item-bar>
+<app-expense-item-bar [item]="item" (edit)="onEditExpense($event)" (delete)="onDeleteExpense($event)">
+</app-expense-item-bar>
+
 }

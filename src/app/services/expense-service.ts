@@ -1,46 +1,33 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { ExpenseItem } from '../model/expense.type';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ExpenseService {
-  expenseItems: Array<ExpenseItem> = [
-    {
-      "id": "1",
-      "title": "Grocery Shopping",
-      "category": "Food",
-      "amount": 1200,
-      "date": "2025-09-01"
-    },
-    {
-      "id": "2",
-      "title": "Uber Ride",
-      "category": "Transport",
-      "amount": 350,
-      "date": "2025-09-02"
-    },
-    {
-      "id": "3",
-      "title": "Electricity Bill",
-      "category": "Utilities",
-      "amount": 2200,
-      "date": "2025-09-03"
-    },
-    {
-      "id": "4",
-      "title": "Movie Tickets",
-      "category": "Entertainment",
-      "amount": 600,
-      "date": "2025-09-05"
-    },
-    {
-      "id": "5",
-      "title": "Gym Membership",
-      "category": "Health",
-      "amount": 1500,
-      "date": "2025-09-07"
-    }
-  ];
+  http = inject(HttpClient);
+  private apiUrl = 'http://localhost:8080/expense';
+
+  // ----------> CRUD APIs <----------
+
+  create(expense: ExpenseItem): Observable<ExpenseItem> {                           // CREATE
+    return this.http.post<ExpenseItem>(this.apiUrl, expense);
+  }
+
+  getAll = () => {                                                                  // READ
+    return this.http.get<Array<ExpenseItem>>(this.apiUrl);
+  }
+
+  update(id: string, expense: ExpenseItem): Observable<ExpenseItem> {               // UPDATE
+    return this.http.put<ExpenseItem>(`${this.apiUrl}/id/${id}`, expense);
+  }
+
+  delete(id: string): Observable<boolean> {                                         // DELETE
+    return this.http.delete<boolean>(`${this.apiUrl}/id/${id}`);
+  }
+
+
 
 }
