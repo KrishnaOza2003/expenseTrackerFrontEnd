@@ -6,6 +6,8 @@ import { catchError } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
 import { ExpenseDialog } from '../expense-dialog/expense-dialog';
 import { Header } from "../header/header";
+import { ToastrService } from 'ngx-toastr';
+
 
 @Component({
   selector: 'app-dashboard',
@@ -15,6 +17,9 @@ import { Header } from "../header/header";
   styles: ``
 })
 export class Dashboard implements OnInit {
+
+  toastr = inject(ToastrService);
+
   dashboardTitle = signal("This is the Dashboard !");
 
   expenseService = inject(ExpenseService);
@@ -37,13 +42,15 @@ export class Dashboard implements OnInit {
     this.expenseService.delete(id).subscribe(() => {
       this.expenseItems.set(this.expenseItems().filter(e => e.id !== id));
     });
+    this.toastr.success("Success", "Entry Deleted Successfully !");
   }
 
   onEditExpense(expense: ExpenseItem) {
     console.log("Editing:", expense);
 
     const dialogRef = this.dialog.open(ExpenseDialog, {
-      width: '400px',
+      width: '800px',
+
       data: {
         isEdit: true,
         expense: { ...expense }   // 👈 wrap in `expense` key
@@ -57,6 +64,11 @@ export class Dashboard implements OnInit {
             this.expenseItems().map(e => e.id === updated.id ? updated : e)
           );
         });
+
+        this.toastr.success("Success", "Entry Updated Successfully !");
+      }
+      else {
+        this.toastr.error('Something went wrong!', 'Error!');
       }
     });
   }
@@ -69,7 +81,8 @@ export class Dashboard implements OnInit {
         : 1;
 
     const dialogRef = this.dialog.open(ExpenseDialog, {
-      width: '400px',
+      width: '800px',
+
       data: {
         id: newId.toString(),
         title: '',
@@ -82,10 +95,15 @@ export class Dashboard implements OnInit {
 
     dialogRef.afterClosed().subscribe(result => {
       if (result) {
-        result.id = newId.toString(); 
+        result.id = newId.toString();
         this.expenseService.create(result).subscribe(saved => {
           this.expenseItems.set([...this.expenseItems(), saved]);
         });
+
+        this.toastr.success("Success", "Entry Updated Successfully !");
+      }
+      else {
+        this.toastr.error('Something went wrong!', 'Error!');
       }
     });
   }
